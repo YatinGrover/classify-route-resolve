@@ -1,0 +1,26 @@
+{
+  "id": "payment_issue", "name": "Payment problem", "version": 1, "needs": ["record"],
+  "fallback": {"type": "handoff", "target": "human"},
+  "steps": [
+    {"id": "pay", "type": "check", "tool": "get_payment_status",
+     "when": [
+       {"if": {"field": "charged_twice", "op": "eq", "value": true}, "goto": "double"},
+       {"if": {"field": "status", "op": "eq", "value": "FAILED"}, "goto": "failed"},
+       {"if": {"field": "status", "op": "eq", "value": "PENDING"}, "goto": "pending"},
+       {"if": {"field": "status", "op": "eq", "value": "REFUNDED"}, "goto": "refunded"}
+     ]},
+    {"id": "ok", "type": "inform",
+     "text": "Your payment of {{pay.amount_display}} on {{pay.paid_on_display}} went through once, and the order is confirmed."},
+    {"id": "done", "type": "resolve", "on_no": "fallback", "end": true},
+    {"id": "double", "type": "inform",
+     "text": "You were charged twice for this order. The duplicate charge of {{pay.duplicate_refund_display}} is already being refunded and should reach you by {{pay.duplicate_refund_by_display}}.",
+     "goto": "done"},
+    {"id": "failed", "type": "action",
+     "text": "That payment didn't go through: {{pay.failure_reason}} No money was taken, so you can simply pay again.",
+     "button": {"label": "Retry payment", "screen": "checkout"}, "end": true},
+    {"id": "pending", "type": "action",
+     "text": "The payment was started but not finished, so nothing has been charged yet.",
+     "button": {"label": "Complete payment", "screen": "checkout"}, "end": true},
+    {"id": "refunded", "type": "inform", "text": "This payment of {{pay.amount_display}} was refunded.", "goto": "done"}
+  ]
+}

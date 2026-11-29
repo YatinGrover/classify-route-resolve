@@ -1,0 +1,43 @@
+[
+  {
+    "id": "international-delivery",
+    "title": "International delivery help",
+    "summary": "Answers \"Track my order\" for international orders only: customs holds, carrier problems and orders not yet shipped each get their own answer; otherwise the expected delivery date.",
+    "content": {
+      "name": "International delivery help",
+      "description": "Sample: tracking questions about international orders",
+      "issues": ["order.where_is_my_order"],
+      "records": "INTERNATIONAL",
+      "checks": [
+        {"check": "customs_hold", "then": {
+          "message": "Your {Item} is held at customs, last seen at {Last seen at}. Customs usually releases parcels within 2 working days; we'll keep {Expected delivery} as the target.",
+          "button": "TRACK", "after": "ASK_IF_HELPED"}},
+        {"check": "carrier_exception", "then": {
+          "message": "{Carrier} reported a problem with your parcel: {Delivery problem}",
+          "button": "REPORT_PROBLEM", "after": "HAND_TO_PERSON"}},
+        {"check": "order_not_shipped", "then": {
+          "message": "Your {Item} hasn't shipped yet; it should leave our warehouse by {Ships by}.",
+          "after": "ASK_IF_HELPED"}}
+      ],
+      "otherwise": {"message": "Your {Item} is on its way with {Carrier} and should arrive by {Expected delivery}. Customs: {Customs status}.",
+                    "button": "TRACK", "after": "ASK_IF_HELPED"}
+    }
+  },
+  {
+    "id": "my-orders",
+    "title": "My orders",
+    "summary": "Answers \"What orders do I have?\" (the My orders issue, which today goes to the AI): the open orders, instantly, with no AI call.",
+    "content": {
+      "name": "My orders",
+      "description": "Sample: which orders are still open",
+      "issues": ["account.orders"],
+      "records": "ALL",
+      "checks": [
+        {"check": "no_open_orders", "then": {
+          "message": "You have no open orders right now — everything has been delivered or cancelled.",
+          "button": "MY_ORDERS", "after": "ASK_IF_HELPED"}}
+      ],
+      "otherwise": {"message": "Your open orders: {Open orders}.", "button": "MY_ORDERS", "after": "ASK_IF_HELPED"}
+    }
+  }
+]

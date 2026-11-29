@@ -1,0 +1,126 @@
+{
+  "id": "T4",
+  "name": "Payment not reflected",
+  "version": 2,
+  "needs": [],
+  "fallback": {
+    "type": "handoff",
+    "target": "human"
+  },
+  "steps": [
+    {
+      "id": "pay",
+      "type": "check",
+      "tool": "get_last_payment",
+      "when": [
+        {
+          "if": {
+            "field": "found",
+            "op": "eq",
+            "value": false
+          },
+          "goto": "none"
+        },
+        {
+          "if": {
+            "field": "status",
+            "op": "eq",
+            "value": "PENDING"
+          },
+          "goto": "pending"
+        },
+        {
+          "if": {
+            "field": "status",
+            "op": "eq",
+            "value": "FAILED"
+          },
+          "goto": "failed"
+        },
+        {
+          "if": {
+            "field": "status",
+            "op": "eq",
+            "value": "REFUNDED"
+          },
+          "goto": "refunded"
+        }
+      ]
+    },
+    {
+      "id": "bal",
+      "type": "check",
+      "tool": "get_balance",
+      "when": [
+        {
+          "if": {
+            "field": "state",
+            "op": "in",
+            "value": [
+              "ALL_PAID",
+              "NO_BILLS"
+            ]
+          },
+          "goto": "settled"
+        }
+      ]
+    },
+    {
+      "id": "remaining",
+      "type": "action",
+      "text": "Your payment of {{pay.amount_display}} on {{pay.paid_on_display}} did go through (ref {{pay.transaction_ref}}). {{bal.amount_due_display}} is still due by {{bal.due_date_display}} — usually another month or another number on the account.",
+      "button": {
+        "label": "Pay the rest",
+        "screen": "pay"
+      },
+      "end": true
+    },
+    {
+      "id": "failed",
+      "type": "inform",
+      "text": "That payment didn't go through: {{pay.failure_reason}}"
+    },
+    {
+      "id": "failed_retry",
+      "type": "action",
+      "text": "No money was taken, so you can simply pay again.",
+      "button": {
+        "label": "Pay now",
+        "screen": "pay"
+      },
+      "end": true
+    },
+    {
+      "id": "settled",
+      "type": "inform",
+      "text": "Your payment of {{pay.amount_display}} went through (ref {{pay.transaction_ref}}) and nothing is due any more. The screen can take a moment to catch up — refresh My bills."
+    },
+    {
+      "id": "done",
+      "type": "resolve",
+      "on_no": "fallback",
+      "end": true
+    },
+    {
+      "id": "pending",
+      "type": "action",
+      "text": "Your payment of {{pay.amount_display}} was started but not finished in the payment window, so nothing has been charged yet. Open Pay again to complete it — if you did pay, it will show within a minute.",
+      "button": {
+        "label": "Open Pay",
+        "screen": "pay"
+      },
+      "end": true
+    },
+    {
+      "id": "refunded",
+      "type": "inform",
+      "text": "That payment of {{pay.amount_display}} went through but couldn't be used, so it is being refunded ({{pay.refund_id}}): {{pay.failure_reason}}",
+      "goto": "done"
+    },
+    {
+      "id": "none",
+      "type": "handoff",
+      "target": "human"
+    }
+  ]
+}

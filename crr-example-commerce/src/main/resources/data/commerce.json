@@ -1,0 +1,120 @@
+{
+  "asOf": "2026-11-18",
+  "accounts": [
+    {
+      "accountId": "ACC2001",
+      "orders": [
+        {"order_id": "ORD-104821", "kind": "DOMESTIC", "status": "SHIPPED", "item": "Wireless earbuds", "category": "AUDIO",
+         "quantity": 1, "total_display": "$79.00", "ordered_display": "9 Nov 2026", "ships_in_days": 0,
+         "payment": {"status": "SUCCEEDED", "amount_display": "$79.00", "paid_on_display": "9 Nov 2026, 10:12 AM", "method": "CARD",
+                     "attempts": 2, "charged_twice": true, "duplicate_refund_status": "PROCESSING",
+                     "duplicate_refund_display": "$79.00", "duplicate_refund_by_display": "21 Nov 2026"},
+         "shipment": {"shipped": true, "carrier": "SwiftShip", "tracking_number": "SS7781204", "status": "IN_TRANSIT",
+                      "exception": true, "exception_reason": "The carrier could not find the delivery address.",
+                      "last_scan_display": "17 Nov 2026, 4:40 PM", "last_location": "Portland hub"},
+         "return": {"eligible": false, "reason": "Returns open once the order is delivered.", "return_window_days": 30},
+         "refund": {"status": "PROCESSING", "amount_display": "$79.00", "refund_id": "RF-2201", "expected_by_display": "21 Nov 2026",
+                    "message": "The duplicate charge is being refunded."}},
+        {"order_id": "ORD-107730", "kind": "DOMESTIC", "status": "DELIVERED", "item": "Running shoes", "category": "SPORTS",
+         "quantity": 1, "total_display": "$120.00", "ordered_display": "28 Oct 2026", "delivered_display": "2 Nov 2026",
+         "payment": {"status": "SUCCEEDED", "amount_display": "$120.00", "paid_on_display": "28 Oct 2026, 8:05 PM", "method": "CARD",
+                     "attempts": 1, "charged_twice": false},
+         "shipment": {"shipped": true, "carrier": "SwiftShip", "tracking_number": "SS7690015", "status": "DELIVERED",
+                      "exception": false, "delivered_display": "2 Nov 2026", "last_location": "Front door"},
+         "return": {"eligible": true, "return_by_display": "2 Dec 2026", "refund_method": "your original card", "return_window_days": 30},
+         "refund": {"status": "NONE"}}
+      ],
+      "history": [
+        {"item": "Wireless earbuds", "category": "AUDIO", "price_display": "$79.00", "ordered_display": "9 Nov 2026"},
+        {"item": "Running shoes", "category": "SPORTS", "price_display": "$120.00", "ordered_display": "28 Oct 2026"},
+        {"item": "Portable speaker", "category": "AUDIO", "price_display": "$59.00", "ordered_display": "3 Aug 2026"}
+      ]
+    },
+    {
+      "accountId": "ACC2002",
+      "orders": [
+        {"order_id": "ORD-205512", "kind": "INTERNATIONAL", "status": "SHIPPED", "item": "Camera lens", "category": "CAMERA",
+         "quantity": 1, "total_display": "$349.00", "ordered_display": "10 Nov 2026", "ships_in_days": 0,
+         "payment": {"status": "SUCCEEDED", "amount_display": "$349.00", "paid_on_display": "10 Nov 2026, 9:30 AM", "method": "PAYPAL",
+                     "attempts": 1, "charged_twice": false},
+         "shipment": {"shipped": true, "carrier": "GlobalPost", "tracking_number": "GP55120934", "status": "IN_TRANSIT",
+                      "exception": false, "eta_display": "24 Nov 2026", "customs": "CLEARED",
+                      "last_scan_display": "17 Nov 2026, 11:15 AM", "last_location": "Frankfurt"},
+         "return": {"eligible": false, "reason": "Returns open once the order is delivered.", "return_window_days": 30},
+         "refund": {"status": "NONE"}},
+        {"order_id": "ORD-207781", "kind": "INTERNATIONAL", "status": "SHIPPED", "item": "Smart watch", "category": "WEARABLES",
+         "quantity": 1, "total_display": "$229.00", "ordered_display": "12 Nov 2026", "ships_in_days": 0,
+         "payment": {"status": "SUCCEEDED", "amount_display": "$229.00", "paid_on_display": "12 Nov 2026, 6:45 PM", "method": "CARD",
+                     "attempts": 1, "charged_twice": false},
+         "shipment": {"shipped": true, "carrier": "GlobalPost", "tracking_number": "GP55133007", "status": "IN_TRANSIT",
+                      "exception": false, "eta_display": "26 Nov 2026", "customs": "HELD",
+                      "last_scan_display": "16 Nov 2026, 2:00 PM", "last_location": "Customs, Rotterdam"},
+         "return": {"eligible": false, "reason": "Returns open once the order is delivered.", "return_window_days": 30},
+         "refund": {"status": "NONE"}},
+        {"order_id": "ORD-209034", "kind": "DOMESTIC", "status": "PLACED", "item": "Phone case", "category": "ACCESSORIES",
+         "quantity": 2, "total_display": "$19.00", "ordered_display": "17 Nov 2026", "ships_by_display": "25 Nov 2026", "ships_in_days": 7,
+         "payment": {"status": "FAILED", "amount_display": "$19.00", "paid_on_display": "17 Nov 2026, 9:02 PM", "method": "CARD",
+                     "attempts": 1, "charged_twice": false, "failure_reason": "Your bank declined the card."},
+         "shipment": {"shipped": false, "status": "NOT_SHIPPED", "exception": false},
+         "return": {"eligible": false, "reason": "Returns open once the order is delivered.", "return_window_days": 30},
+         "refund": {"status": "NONE"}}
+      ],
+      "history": [
+        {"item": "Camera lens", "category": "CAMERA", "price_display": "$349.00", "ordered_display": "10 Nov 2026"},
+        {"item": "Smart watch", "category": "WEARABLES", "price_display": "$229.00", "ordered_display": "12 Nov 2026"},
+        {"item": "Mirrorless camera", "category": "CAMERA", "price_display": "$899.00", "ordered_display": "2 Jun 2026"}
+      ]
+    },
+    {
+      "accountId": "ACC2003",
+      "orders": [
+        {"order_id": "ORD-301177", "kind": "DOMESTIC", "status": "DELIVERED", "item": "Desk lamp", "category": "HOME",
+         "quantity": 1, "total_display": "$45.00", "ordered_display": "8 Nov 2026", "delivered_display": "14 Nov 2026",
+         "payment": {"status": "SUCCEEDED", "amount_display": "$45.00", "paid_on_display": "8 Nov 2026, 1:20 PM", "method": "CARD",
+                     "attempts": 1, "charged_twice": false},
+         "shipment": {"shipped": true, "carrier": "SwiftShip", "tracking_number": "SS7745520", "status": "DELIVERED",
+                      "exception": false, "delivered_display": "14 Nov 2026", "last_location": "Mailroom"},
+         "return": {"eligible": true, "return_by_display": "14 Dec 2026", "refund_method": "your original card", "return_window_days": 30},
+         "refund": {"status": "NONE"}},
+        {"order_id": "ORD-304420", "kind": "DOMESTIC", "status": "CANCELLED", "item": "Backpack", "category": "BAGS",
+         "quantity": 1, "total_display": "$60.00", "ordered_display": "5 Nov 2026", "cancel_reason": "You cancelled it before it shipped.",
+         "payment": {"status": "REFUNDED", "amount_display": "$60.00", "paid_on_display": "5 Nov 2026, 7:50 AM", "method": "CARD",
+                     "attempts": 1, "charged_twice": false},
+         "shipment": {"shipped": false, "status": "NOT_SHIPPED", "exception": false},
+         "return": {"eligible": false, "reason": "This order was cancelled, so there is nothing to return.", "return_window_days": 30},
+         "refund": {"status": "COMPLETED", "amount_display": "$60.00", "refund_id": "RF-1904", "completed_display": "12 Nov 2026",
+                    "message": "Refunded to your original card."}}
+      ],
+      "history": [
+        {"item": "Desk lamp", "category": "HOME", "price_display": "$45.00", "ordered_display": "8 Nov 2026"},
+        {"item": "Backpack", "category": "BAGS", "price_display": "$60.00", "ordered_display": "5 Nov 2026"}
+      ]
+    }
+  ],
+  "products": [
+    {"product_id": "P-AUD-01", "name": "Studio over-ear headphones", "category": "AUDIO", "price_display": "$149.00", "price": 149,
+     "rating": 4.7, "in_stock": true, "highlights": "Active noise cancelling, 30-hour battery",
+     "specs": ["Bluetooth 5.3", "30 hours with ANC on", "Foldable"], "warranty": "2 years", "delivery_estimate_display": "21 Nov 2026"},
+    {"product_id": "P-AUD-02", "name": "Wireless earbuds Pro", "category": "AUDIO", "price_display": "$99.00", "price": 99,
+     "rating": 4.5, "in_stock": true, "highlights": "Noise cancelling, wireless charging case",
+     "specs": ["Bluetooth 5.3", "8 hours per charge", "IPX4"], "warranty": "1 year", "delivery_estimate_display": "20 Nov 2026"},
+    {"product_id": "P-AUD-03", "name": "Portable speaker Mini", "category": "AUDIO", "price_display": "$39.00", "price": 39,
+     "rating": 4.2, "in_stock": true, "highlights": "Waterproof, 12-hour battery",
+     "specs": ["IP67", "12 hours", "Pairs two speakers"], "warranty": "1 year", "delivery_estimate_display": "20 Nov 2026"},
+    {"product_id": "P-CAM-01", "name": "50mm prime lens", "category": "CAMERA", "price_display": "$249.00", "price": 249,
+     "rating": 4.8, "in_stock": true, "highlights": "f/1.8, sharp portraits",
+     "specs": ["f/1.8", "Autofocus", "Weather sealed"], "warranty": "2 years", "delivery_estimate_display": "22 Nov 2026"},
+    {"product_id": "P-CAM-02", "name": "Travel tripod", "category": "CAMERA", "price_display": "$89.00", "price": 89,
+     "rating": 4.4, "in_stock": false, "highlights": "1.2 kg, folds to 40 cm",
+     "specs": ["Carbon legs", "Ball head", "Max load 8 kg"], "warranty": "5 years", "delivery_estimate_display": "Back in stock 1 Dec 2026"},
+    {"product_id": "P-SPT-01", "name": "Trail running shoes", "category": "SPORTS", "price_display": "$135.00", "price": 135,
+     "rating": 4.6, "in_stock": true, "highlights": "Grippy sole, waterproof upper",
+     "specs": ["Waterproof", "8 mm drop", "290 g"], "warranty": "6 months", "delivery_estimate_display": "21 Nov 2026"},
+    {"product_id": "P-SPT-02", "name": "Fitness tracker band", "category": "WEARABLES", "price_display": "$59.00", "price": 59,
+     "rating": 4.1, "in_stock": true, "highlights": "Heart rate, sleep tracking, 10-day battery",
+     "specs": ["Heart rate", "Sleep tracking", "10 days"], "warranty": "1 year", "delivery_estimate_display": "20 Nov 2026"},
+    {"product_id": "P-HOM-01", "name": "LED desk lamp Plus", "category": "HOME", "price_display": "$65.00", "price": 65,
+     "rating": 4.5, "in_stock": true, "highlights": "Dimmable, USB-C charging port",
+     "specs": ["5 brightness levels", "USB-C port", "Touch control"], "warranty": "2 years", "delivery_estimate_display": "20 Nov 2026"}
+  ]
+}

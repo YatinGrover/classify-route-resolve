@@ -1,0 +1,21 @@
+{
+  "id": "T5", "name": "Amount due", "version": 1, "needs": [],
+  "fallback": {"type": "handoff", "target": "human"},
+  "steps": [
+    {"id": "bal", "type": "check", "tool": "get_balance",
+     "when": [
+       {"if": {"field": "state", "op": "eq", "value": "NO_BILLS"}, "goto": "no_bills"},
+       {"if": {"field": "state", "op": "eq", "value": "ALL_PAID"}, "goto": "all_paid"},
+       {"if": {"field": "overdue", "op": "eq", "value": true}, "goto": "overdue"}
+     ]},
+    {"id": "due", "type": "action",
+     "text": "You owe {{bal.amount_due_display}}, due by {{bal.due_date_display}}. Every bill is on the My bills screen.",
+     "button": {"label": "Pay now", "screen": "pay"}, "end": true},
+    {"id": "no_bills", "type": "inform",
+     "text": "There are no postpaid bills on this account, so nothing is due.", "end": true},
+    {"id": "all_paid", "type": "inform", "text": "Nothing is due — your bills are all paid.", "end": true},
+    {"id": "overdue", "type": "action",
+     "text": "You owe {{bal.amount_due_display}}; it was due by {{bal.due_date_display}} and is now {{bal.days_overdue}} day(s) overdue.",
+     "button": {"label": "Pay now", "screen": "pay"}, "end": true}
+  ]
+}

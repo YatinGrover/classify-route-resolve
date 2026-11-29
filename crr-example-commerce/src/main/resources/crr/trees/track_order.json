@@ -1,0 +1,30 @@
+{
+  "id": "track_order", "name": "Where is my order", "version": 3, "needs": ["record"],
+  "fallback": {"type": "handoff", "target": "human"},
+  "steps": [
+    {"id": "pay", "type": "check", "tool": "get_payment_status",
+     "when": [{"if": {"field": "status", "op": "eq", "value": "FAILED"}, "goto": "retry_payment"}]},
+    {"id": "ord", "type": "check", "tool": "get_order",
+     "when": [
+       {"if": {"field": "status", "op": "eq", "value": "CANCELLED"}, "goto": "cancelled"},
+       {"if": {"field": "status", "op": "in", "value": ["PLACED", "PACKED"]}, "goto": "not_shipped"}
+     ]},
+    {"id": "trk", "type": "check", "tool": "get_shipment_tracking",
+     "when": [
+       {"if": {"field": "exception", "op": "eq", "value": true}, "goto": "carrier_issue"},
+       {"if": {"field": "status", "op": "eq", "value": "DELIVERED"}, "goto": "delivered_missing"}
+     ]},
+    {"id": "eta", "type": "inform", "text": "Your {{ord.item}} is on its way with {{trk.carrier}} and should arrive by {{trk.eta_display}}."},
+    {"id": "done", "type": "resolve", "on_no": "fallback", "end": true},
+    {"id": "retry_payment", "type": "action",
+     "text": "Your payment of {{pay.amount_display}} didn't go through, so the order hasn't been processed: {{pay.failure_reason}}",
+     "button": {"label": "Retry payment", "screen": "checkout"}, "end": true},
+    {"id": "cancelled", "type": "inform", "text": "This order was cancelled. {{ord.cancel_reason}}", "end": true},
+    {"id": "not_shipped", "type": "inform",
+     "text": "Your {{ord.item}} hasn't shipped yet; it should leave our warehouse by {{ord.ships_by_display}}.", "goto": "done"},
+    {"id": "carrier_issue", "type": "action",
+     "text": "The carrier reported a delivery problem with your parcel: {{trk.exception_reason}} It was last scanned at {{trk.last_location}}.",
+     "button": {"label": "Report a problem", "screen": "order_help"}, "end": true},
+    {"id": "delivered_missing", "type": "handoff", "target": "human"}
+  ]
+}

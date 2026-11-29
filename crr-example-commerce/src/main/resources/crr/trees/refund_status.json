@@ -1,0 +1,19 @@
+{
+  "id": "refund_status", "name": "Refund status", "version": 1, "needs": ["record"],
+  "fallback": {"type": "handoff", "target": "human"},
+  "steps": [
+    {"id": "ref", "type": "check", "tool": "get_refund_status",
+     "when": [
+       {"if": {"field": "found", "op": "eq", "value": false}, "goto": "none"},
+       {"if": {"field": "status", "op": "eq", "value": "COMPLETED"}, "goto": "completed"}
+     ]},
+    {"id": "processing", "type": "inform",
+     "text": "Your refund of {{ref.amount_display}} is on its way and should arrive by {{ref.expected_by_display}} (ref {{ref.refund_id}})."},
+    {"id": "done", "type": "resolve", "on_no": "fallback", "end": true},
+    {"id": "completed", "type": "inform",
+     "text": "Your refund of {{ref.amount_display}} was completed on {{ref.completed_display}} (ref {{ref.refund_id}}). {{ref.message}} Banks can take a few working days to show it.",
+     "goto": "done"},
+    {"id": "none", "type": "inform", "text": "There's no refund on this order. If you expected one, a person from our team will look into it."},
+    {"id": "to_person", "type": "handoff", "target": "human"}
+  ]
+}

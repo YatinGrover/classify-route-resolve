@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Spring Boot parent: pins versions of Spring, Jackson, JUnit and the Maven plugins for us. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.16</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.crr</groupId>
+    <artifactId>classify-route-resolve</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>Classify, Route, Resolve</name>
+    <description>A configurable architecture for intent-driven assistants: classify every message, route it
+        in code, resolve predictable requests with decision trees and open-ended ones with LLM agents.</description>
+
+    <properties>
+        <java.version>21</java.version>
+    </properties>
+
+    <modules>
+        <!-- The generic engine: no domain code. -->
+        <module>crr-engine</module>
+        <!-- Two domains on the same engine, to show nothing in it depends on either. -->
+        <module>crr-example-telecom</module>
+        <module>crr-example-commerce</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.crr</groupId>
+                <artifactId>crr-engine</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.crr</groupId>
+                <artifactId>crr-engine</artifactId>
+                <version>${project.version}</version>
+                <type>test-jar</type>
+                <scope>test</scope>
+            </dependency>
+            <!-- Google ADK for Java runs the agents (orchestrator, tree runner, LLM agents). It brings
+                 google-genai (the Gemini client) and the MCP Java SDK with it. -->
+            <dependency>
+                <groupId>com.google.adk</groupId>
+                <artifactId>google-adk</artifactId>
+                <version>1.4.0</version>
+                <exclusions>
+                    <!-- Spring Boot's logback is the logger; ADK must not bring a second slf4j binding. -->
+                    <exclusion>
+                        <groupId>org.slf4j</groupId>
+                        <artifactId>slf4j-simple</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

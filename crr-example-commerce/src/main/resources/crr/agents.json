@@ -1,0 +1,11 @@
+[
+  {"name": "product_advisor",
+   "description": "Recommends products from the shopper's own history and the catalogue.",
+   "instruction": "agents/product_advisor.md",
+   "tools": ["get_purchase_history", "get_catalogue", "get_product_details", "get_orders"],
+   "button": {"label": "Browse the shop", "screen": "catalogue"}},
+  {"name": "general_assistant",
+   "description": "Answers any other shopping question from the read-only tools.",
+   "instruction": "agents/general_assistant.md",
+   "tools": []}
+]

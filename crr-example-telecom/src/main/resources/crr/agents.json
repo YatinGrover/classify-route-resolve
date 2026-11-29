@@ -1,0 +1,16 @@
+[
+  {"name": "bill_explainer",
+   "description": "Explains bills and their changes in plain words.",
+   "instruction": "agents/bill_explainer.md",
+   "tools": ["get_bill", "get_insights", "list_bills", "get_balance", "get_usage_summary", "get_last_payment", "get_numbers"],
+   "button": {"label": "Open My bills", "screen": "bills"}},
+  {"name": "recharge_advisor",
+   "description": "Recommends recharge plans from the user's own history and the catalogue.",
+   "instruction": "agents/recharge_advisor.md",
+   "tools": ["get_prepaid_status", "get_recharge_catalog", "get_plan_details", "list_recharges", "get_recharge_status", "get_usage_summary", "get_numbers"],
+   "button": {"label": "Open Recharge", "screen": "recharge"}},
+  {"name": "general_assistant",
+   "description": "Answers any other telecom question from the read-only tools.",
+   "instruction": "agents/general_assistant.md",
+   "tools": []}
+]

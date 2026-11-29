@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {"id": "no_open_orders", "label": "The shopper has no open orders", "group": "Account", "appliesTo": "ANY",
+     "tool": "get_orders", "condition": {"field": "open_count", "op": "eq", "value": 0}},
+
+    {"id": "order_not_shipped", "label": "The order hasn't shipped yet", "group": "Order", "appliesTo": "ANY",
+     "tool": "get_order", "condition": {"field": "status", "op": "in", "value": ["PLACED", "PACKED"]}},
+    {"id": "ships_late", "label": "The order ships in more than a few days", "group": "Order", "appliesTo": "ANY",
+     "tool": "get_order", "condition": {"field": "ships_in_days", "op": "gt", "value": "$days"}, "daysLabel": "days or more until it ships"},
+    {"id": "order_delivered", "label": "The order was delivered", "group": "Order", "appliesTo": "ANY",
+     "tool": "get_order", "condition": {"field": "status", "op": "eq", "value": "DELIVERED"}},
+    {"id": "order_cancelled", "label": "The order was cancelled", "group": "Order", "appliesTo": "ANY",
+     "tool": "get_order", "condition": {"field": "status", "op": "eq", "value": "CANCELLED"}},
+
+    {"id": "payment_failed", "label": "The payment failed", "group": "Payment", "appliesTo": "ANY",
+     "tool": "get_payment_status", "condition": {"field": "status", "op": "eq", "value": "FAILED"}},
+    {"id": "charged_twice", "label": "The shopper was charged twice", "group": "Payment", "appliesTo": "ANY",
+     "tool": "get_payment_status", "condition": {"field": "charged_twice", "op": "eq", "value": true}},
+
+    {"id": "carrier_exception", "label": "The carrier reported a delivery problem", "group": "Shipping", "appliesTo": "ANY",
+     "tool": "get_shipment_tracking", "condition": {"field": "exception", "op": "eq", "value": true}},
+    {"id": "out_for_delivery", "label": "The parcel is out for delivery", "group": "Shipping", "appliesTo": "ANY",
+     "tool": "get_shipment_tracking", "condition": {"field": "status", "op": "eq", "value": "OUT_FOR_DELIVERY"}},
+    {"id": "customs_hold", "label": "The parcel is held at customs", "group": "Shipping", "appliesTo": "INTERNATIONAL",
+     "tool": "get_shipment_tracking", "condition": {"field": "customs", "op": "eq", "value": "HELD"}},
+
+    {"id": "return_open", "label": "The order can be returned", "group": "Returns", "appliesTo": "ANY",
+     "tool": "get_return_eligibility", "condition": {"field": "eligible", "op": "eq", "value": true}},
+    {"id": "refund_processing", "label": "A refund is on its way", "group": "Returns", "appliesTo": "ANY",
+     "tool": "get_refund_status", "condition": {"field": "status", "op": "eq", "value": "PROCESSING"}}
+  ],
+  "details": [
+    {"label": "Open orders", "group": "Account", "appliesTo": "ANY", "tool": "get_orders", "field": "open_display"},
+    {"label": "Item", "group": "Order", "appliesTo": "ANY", "tool": "get_order", "field": "item"},
+    {"label": "Order total", "group": "Order", "appliesTo": "ANY", "tool": "get_order", "field": "total_display"},
+    {"label": "Order date", "group": "Order", "appliesTo": "ANY", "tool": "get_order", "field": "ordered_display"},
+    {"label": "Ships by", "group": "Order", "appliesTo": "ANY", "tool": "get_order", "field": "ships_by_display"},
+    {"label": "Amount paid", "group": "Payment", "appliesTo": "ANY", "tool": "get_payment_status", "field": "amount_display"},
+    {"label": "Payment problem", "group": "Payment", "appliesTo": "ANY", "tool": "get_payment_status", "field": "failure_reason"},
+    {"label": "Duplicate refund", "group": "Payment", "appliesTo": "ANY", "tool": "get_payment_status", "field": "duplicate_refund_display"},
+    {"label": "Duplicate refund by", "group": "Payment", "appliesTo": "ANY", "tool": "get_payment_status", "field": "duplicate_refund_by_display"},
+    {"label": "Expected delivery", "group": "Shipping", "appliesTo": "ANY", "tool": "get_shipment_tracking", "field": "eta_display"},
+    {"label": "Carrier", "group": "Shipping", "appliesTo": "ANY", "tool": "get_shipment_tracking", "field": "carrier"},
+    {"label": "Tracking number", "group": "Shipping", "appliesTo": "ANY", "tool": "get_shipment_tracking", "field": "tracking_number"},
+    {"label": "Delivery problem", "group": "Shipping", "appliesTo": "ANY", "tool": "get_shipment_tracking", "field": "exception_reason"},
+    {"label": "Last seen at", "group": "Shipping", "appliesTo": "ANY", "tool": "get_shipment_tracking", "field": "last_location"},
+    {"label": "Customs status", "group": "Shipping", "appliesTo": "INTERNATIONAL", "tool": "get_shipment_tracking", "field": "customs"},
+    {"label": "Return by", "group": "Returns", "appliesTo": "ANY", "tool": "get_return_eligibility", "field": "return_by_display"},
+    {"label": "Refund goes to", "group": "Returns", "appliesTo": "ANY", "tool": "get_return_eligibility", "field": "refund_method"},
+    {"label": "Refund amount", "group": "Returns", "appliesTo": "ANY", "tool": "get_refund_status", "field": "amount_display"},
+    {"label": "Refund arrives by", "group": "Returns", "appliesTo": "ANY", "tool": "get_refund_status", "field": "expected_by_display"}
+  ],
+  "buttons": [
+    {"id": "RETRY_PAYMENT", "label": "Retry payment", "screen": "checkout", "params": {}},
+    {"id": "TRACK", "label": "Track parcel", "screen": "tracking", "params": {}},
+    {"id": "REPORT_PROBLEM", "label": "Report a problem", "screen": "order_help", "params": {}},
+    {"id": "START_RETURN", "label": "Start a return", "screen": "returns", "params": {}},
+    {"id": "MY_ORDERS", "label": "Open my orders", "screen": "orders", "params": {}},
+    {"id": "BROWSE", "label": "Browse the shop", "screen": "catalogue", "params": {}}
+  ]
+}

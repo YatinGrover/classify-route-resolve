@@ -1,0 +1,29 @@
+{
+  "id": "T3", "name": "Recharge not reflected", "version": 1, "needs": ["record"],
+  "fallback": {"type": "handoff", "target": "human"},
+  "steps": [
+    {"id": "order", "type": "check", "tool": "get_recharge_status",
+     "when": [
+       {"if": {"field": "found", "op": "eq", "value": false}, "goto": "none"},
+       {"if": {"field": "status", "op": "eq", "value": "QUEUED"}, "goto": "queued"},
+       {"if": {"field": "status", "op": "eq", "value": "REFUNDED"}, "goto": "refunded"},
+       {"if": {"field": "status", "op": "in", "value": ["CREATED", "EXPIRED"]}, "goto": "unpaid"},
+       {"if": {"field": "status", "op": "eq", "value": "COMPLETED"}, "goto": "completed"}
+     ]},
+    {"id": "active", "type": "inform",
+     "text": "Your {{order.plan_name}} recharge (order {{order.order_id}}, paid {{order.paid_on_display}}) is in place: {{order.message}} If the benefits aren't showing on your phone, restart it once."},
+    {"id": "done", "type": "resolve", "on_no": "fallback", "end": true},
+    {"id": "queued", "type": "inform",
+     "text": "Nothing is wrong: your {{order.plan_name}} recharge is paid and queued. It starts {{order.starts_display}}, right after your current plan ends.", "goto": "done"},
+    {"id": "refunded", "type": "action",
+     "text": "That recharge failed at activation, so {{order.price_display}} is being refunded ({{order.refund_id}}). You can recharge again now.",
+     "button": {"label": "Recharge", "screen": "recharge"}, "end": true},
+    {"id": "unpaid", "type": "action",
+     "text": "Order {{order.order_id}} was started but never paid, so no money was taken and nothing activated. Start it again when you're ready.",
+     "button": {"label": "Recharge", "screen": "recharge"}, "end": true},
+    {"id": "completed", "type": "action",
+     "text": "Your last recharge, {{order.plan_name}} (order {{order.order_id}}), worked as expected: {{order.message}} A new recharge starts a fresh plan.",
+     "button": {"label": "Recharge", "screen": "recharge"}, "end": true},
+    {"id": "none", "type": "handoff", "target": "human"}
+  ]
+}

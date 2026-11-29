@@ -1,0 +1,11 @@
+[
+  {"intent": "bill.explain", "handler_type": "AGENT", "handler_id": "bill_explainer", "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "bill.amount_due", "handler_type": "TREE", "handler_id": "T5", "tree_version": 1, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "bill.payment_not_reflected", "handler_type": "TREE", "handler_id": "T4", "tree_version": 2, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "recharge.suggest", "handler_type": "AGENT", "handler_id": "recharge_advisor", "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "recharge.not_reflected", "handler_type": "TREE", "handler_id": "T3", "tree_version": 1, "conditions": {"record_type": "PREPAID"}, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "plan.balance_validity", "handler_type": "TREE", "handler_id": "T6", "tree_version": 1, "conditions": {"record_type": "PREPAID"}, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "network.data_slow", "handler_type": "TREE", "handler_id": "T1", "tree_version": 1, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "roaming.activate", "handler_type": "TREE", "handler_id": "T2", "tree_version": 1, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "other.telecom", "handler_type": "AGENT", "handler_id": "general_assistant", "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"}
+]

@@ -1,0 +1,6 @@
+[
+  {"username": "maya", "name": "Maya", "accountId": "ACC2001"},
+  {"username": "leo", "name": "Leo", "accountId": "ACC2002"},
+  {"username": "zara", "name": "Zara", "accountId": "ACC2003"},
+  {"username": "admin", "name": "Business admin", "role": "BUSINESS"}
+]

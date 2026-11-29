@@ -1,0 +1,9 @@
+[
+  {"intent": "order.where_is_my_order", "handler_type": "TREE", "handler_id": "track_order", "tree_version": 3, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "order.return", "handler_type": "TREE", "handler_id": "return_item", "tree_version": 1, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "order.cancel", "handler_type": "TREE", "handler_id": "cancel_order", "tree_version": 1, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "payment.issue", "handler_type": "TREE", "handler_id": "payment_issue", "tree_version": 1, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "refund.status", "handler_type": "TREE", "handler_id": "refund_status", "tree_version": 1, "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "product.advice", "handler_type": "AGENT", "handler_id": "product_advisor", "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"},
+  {"intent": "other.shopping", "handler_type": "AGENT", "handler_id": "general_assistant", "priority": 100, "rollout_pct": 100, "status": "PUBLISHED"}
+]

@@ -1,0 +1,39 @@
+{
+  "id": "T1", "name": "Slow internet", "version": 1, "needs": ["record"],
+  "fallback": {"type": "handoff", "target": "human"},
+  "steps": [
+    {"id": "dues", "type": "check", "tool": "get_balance",
+     "only_if": {"field": "record.type", "op": "eq", "value": "POSTPAID"},
+     "when": [{"if": {"field": "overdue", "op": "eq", "value": true}, "goto": "pay_first"}]},
+    {"id": "st", "type": "check", "tool": "get_prepaid_status",
+     "only_if": {"field": "record.type", "op": "eq", "value": "PREPAID"},
+     "when": [
+       {"if": {"all": [{"field": "state", "op": "eq", "value": "GRACE"}, {"field": "queued_count", "op": "gt", "value": 0}]}, "goto": "queued_wait"},
+       {"if": {"field": "state", "op": "in", "value": ["GRACE", "NO_PLAN"]}, "goto": "expired"},
+       {"if": {"field": "data_used_up", "op": "eq", "value": true}, "goto": "data_gone"}
+     ]},
+    {"id": "roam", "type": "check", "tool": "get_roaming_status",
+     "when": [{"if": {"all": [{"field": "currently_roaming", "op": "eq", "value": true}, {"field": "pack_active", "op": "eq", "value": false}]}, "goto": "roaming_no_pack"}]},
+    {"id": "net", "type": "check", "tool": "get_network_status",
+     "when": [{"if": {"field": "outage", "op": "eq", "value": true}, "goto": "outage"}]},
+    {"id": "phone_steps", "type": "inform",
+     "text": "Nothing on your account is blocking data. On your phone: switch Airplane mode on for 10 seconds, check Mobile data is on, and restart once — that clears most slow-data issues."},
+    {"id": "done", "type": "resolve", "on_no": "fallback", "end": true},
+    {"id": "pay_first", "type": "action",
+     "text": "Data speed is reduced while a bill is overdue: {{dues.amount_due_display}} is outstanding. Clearing it restores full speed.",
+     "button": {"label": "Pay now", "screen": "pay"}, "end": true},
+    {"id": "queued_wait", "type": "action",
+     "text": "Your plan has ended, and {{st.next_queued_plan_name}} starts {{st.next_queued_starts_display}} at midnight — data returns then. Recharging a plan now restores it immediately instead.",
+     "button": {"label": "Recharge", "screen": "recharge"}, "end": true},
+    {"id": "expired", "type": "action",
+     "text": "Your plan isn't active, so data is switched off. Recharging restores it straight away.",
+     "button": {"label": "Recharge", "screen": "recharge"}, "end": true},
+    {"id": "data_gone", "type": "action",
+     "text": "You've used today's data, so speed is {{st.speed_after_limit}} until it resets at midnight. A data add-on restores full speed right now.",
+     "button": {"label": "See data add-ons", "screen": "catalogue", "params": {"category": "DATA"}}, "end": true},
+    {"id": "roaming_no_pack", "type": "action",
+     "text": "You're roaming without a roaming pack, so data is blocked abroad. A pack switches it on.",
+     "button": {"label": "View roaming packs", "screen": "catalogue", "params": {"category": "ROAMING"}}, "end": true},
+    {"id": "outage", "type": "inform", "text": "{{net.message}}", "goto": "done"}
+  ]
+}

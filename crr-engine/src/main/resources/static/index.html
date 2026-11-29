@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="crr.css">
+</head>
+<body>
+  <!--
+    The engine's bundled UI: one page, no framework, no build step. Every example app serves it at /.
+    Two views after sign-in: the Assistant (customers) and the Flow builder (business users).
+    The title, tagline and what a "record" is called come from GET /v1/app.
+  -->
+  <header class="topbar">
+    <h1><span id="appTitle">Assistant</span></h1>
+    <nav id="tabs" class="tabs" hidden>
+      <button type="button" data-tab="assistant" class="active">Assistant</button>
+      <button type="button" data-tab="builder" hidden>Flow builder</button>
+    </nav>
+    <div id="who" class="login" hidden>
+      <span id="whoName"></span>
+      <button type="button" id="signOut">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="error" class="error" role="alert" hidden></div>
+
+    <!-- Sign in: username + the shared demo password (crr.auth.password) -->
+    <section id="loginView" class="card login-card" hidden>
+      <h2>Sign in</h2>
+      <form id="loginForm">
+        <label>Username <input id="username" name="username" autocomplete="username" required></label>
+        <label>Password <input id="password" name="password" type="password" autocomplete="current-password" required></label>
+        <p id="loginError" class="small bad" role="alert" hidden></p>
+        <button type="submit" class="primary">Sign in</button>
+      </form>
+      <p id="loginHint" class="small muted"></p>
+    </section>
+
+    <!--
+      Assistant: issue chips and free text go to the Chat API; replies stream back as message / chips /
+      button / handoff events. Trees run without an LLM; open questions go to the LLM agents.
+    -->
+    <div id="assistantView" class="ui ui-assistant" hidden>
+      <section id="chatCard" class="ui-card ui-chat-card" aria-labelledby="chatTitle">
+        <div class="ui-card-header">
+          <h2 class="ui-card-title" id="chatTitle">Assistant</h2>
+          <p class="ui-card-description" id="chatTagline"></p>
+          <div class="ui-card-action ui-row" style="flex-wrap:nowrap">
+            <label class="ui-switch-row ui-debug-switch" id="debugToggleWrap" hidden title="Show every backend step of each turn">
+              <span class="ui-text-sm" style="font-weight:500">Debug</span>
+              <input type="checkbox" role="switch" class="ui-switch" id="debugToggle">
+            </label>
+            <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" id="chatNew">New chat</button>
+          </div>
+        </div>
+        <div class="ui-card-content ui-chat">
+          <div id="chatLog" class="ui-chat-log" aria-live="polite"></div>
+          <form id="chatForm" class="ui-chat-composer">
+            <label class="ui-sr-only" for="chatInput">Message</label>
+            <input id="chatInput" class="ui-input" autocomplete="off" maxlength="1000"
+              placeholder="Describe the issue, or pick a chip above">
+            <button type="submit" class="ui-btn" id="chatSend">Send</button>
+          </form>
+          <p class="ui-muted ui-text-xs" style="margin:.5rem 0 0">AI-generated where marked; figures come from your account. The assistant never acts for you.</p>
+        </div>
+      </section>
+      <!-- Debug mode (crr.debug.enabled + the Debug switch): each turn's backend trace and log lines -->
+      <section id="debugCard" class="ui-card ui-debug-card" aria-labelledby="debugTitle" hidden>
+        <div class="ui-card-header">
+          <h2 class="ui-card-title" id="debugTitle">Behind the scenes</h2>
+          <p class="ui-card-description">Every step of each turn: classifier, router, trees, tools, LLM, validator — and the server log.</p>
+          <div class="ui-card-action ui-row" style="flex-wrap:nowrap">
+            <button type="button" class="ui-btn ui-btn-outline ui-btn-sm" id="debugCheck">Check connections</button>
+            <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm" id="debugClear">Clear</button>
+          </div>
+        </div>
+        <div class="ui-card-content">
+          <div id="debugHealth"></div>
+          <div id="debugTurns" class="ui-debug-turns"></div>
+        </div>
+      </section>
+    </div>
+
+    <!--
+      Flow builder (business users only): which customer issues a flow answers, what to check in order,
+      what to reply — check it for problems, try it on a demo customer, publish. Live at once; no restart.
+    -->
+    <div id="builderView" class="ui ui-builder" hidden>
+      <aside id="fbList" class="ui-card" aria-labelledby="fbListTitle"></aside>
+      <section id="fbEditor" class="ui-card" aria-labelledby="fbEditorTitle"></section>
+    </div>
+  </main>
+
+  <div id="toaster" class="ui-toaster" aria-live="polite"></div>
+
+  <!-- What a bot button would open in the host app -->
+  <dialog id="screenDialog" class="ui ui-dialog" aria-labelledby="screenDialogTitle"></dialog>
+
+  <script src="crr.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{
+  "asOf": "2026-11-10",
+  "asOfDisplay": "10 Nov 2026, 9:00 am",
+  "circles": {"DL": "Delhi", "MB": "Mumbai"},
+  "accounts": [
+    {
+      "accountId": "ACC1001",
+      "numbers": [
+        {"msisdn": "9876500001", "type": "POSTPAID", "status": "ACTIVE", "circle": "DL"},
+        {"msisdn": "9876500002", "type": "POSTPAID", "status": "ACTIVE", "circle": "DL"},
+        {"msisdn": "9876500003", "type": "PREPAID", "status": "ACTIVE", "circle": "DL"}
+      ],
+      "balance": {
+        "state": "DUE", "overdue": false, "amount_due_display": "₹1,237.24", "due_date_display": "20 Nov 2026",
+        "days_left": 10, "days_overdue": 0, "unbilled_display": "₹412.50",
+        "bills": [
+          {"msisdn": "9876500001", "period_label": "Oct 2026", "total_display": "₹882.63", "status": "UNPAID"},
+          {"msisdn": "9876500002", "period_label": "Oct 2026", "total_display": "₹354.61", "status": "UNPAID"}
+        ]
+      },
+      "uploadedBills": {},
+      "insights": {},
+      "usage": {
+        "9876500001": {"2026-10": {"period_label": "Oct 2026", "data_display": "19.8 GB", "voice_minutes": 412, "sms_count": 23, "roaming": []}},
+        "9876500002": {"2026-10": {"period_label": "Oct 2026", "data_display": "6.2 GB", "voice_minutes": 188, "sms_count": 4, "roaming": []}}
+      },
+      "lastPayment": null,
+      "prepaid": {
+        "9876500003": {"state": "GRACE", "expired_on_display": "9 Nov 2026", "queued": []}
+      },
+      "recharges": [
+        {"order_id": "RC-0011", "msisdn": "9876500003", "date_display": "12 Oct 2026, 8:40 pm", "plan_name": "Unlimited 1.5 GB/day",
+         "price_rupees": 249, "kind": "PREPAID_BASE", "status": "COMPLETED", "starts_display": "13 Oct 2026",
+         "ends_display": "9 Nov 2026", "paid_on_display": "12 Oct 2026, 8:40 pm", "days_ago": 29,
+         "message": "This plan ran from 13 Oct 2026 to 9 Nov 2026 and has ended."}
+      ]
+    },
+    {
+      "accountId": "ACC1002",
+      "numbers": [
+        {"msisdn": "9876500011", "type": "POSTPAID", "status": "ACTIVE", "circle": "MB"},
+        {"msisdn": "9876500012", "type": "PREPAID", "status": "ACTIVE", "circle": "MB"}
+      ],
+      "balance": {
+        "state": "DUE", "overdue": false, "amount_due_display": "₹751.30", "due_date_display": "18 Nov 2026",
+        "days_left": 8, "days_overdue": 0, "unbilled_display": "₹205.00",
+        "bills": [
+          {"msisdn": "9876500011", "period_label": "Oct 2026", "total_display": "₹751.30", "status": "UNPAID"}
+        ]
+      },
+      "uploadedBills": {
+        "9876500011": [
+          {"period": "2026-09", "period_label": "Sep 2026", "plan_name": "Postpaid 599", "bill_date_display": "1 Oct 2026",
+           "due_date_display": "18 Oct 2026", "calls_minutes": 380, "calls_amount_display": "₹0.00", "sms_count": 40,
+           "sms_amount_display": "₹0.00", "data_display": "24.1 GB", "data_amount_display": "₹50.00",
+           "subtotal_display": "₹550.00", "tax_display": "₹99.00", "total_display": "₹649.00"},
+          {"period": "2026-10", "period_label": "Oct 2026", "plan_name": "Postpaid 599", "bill_date_display": "1 Nov 2026",
+           "due_date_display": "18 Nov 2026", "calls_minutes": 455, "calls_amount_display": "₹36.50", "sms_count": 52,
+           "sms_amount_display": "₹0.00", "data_display": "31.6 GB", "data_amount_display": "₹100.20",
+           "subtotal_display": "₹636.70", "tax_display": "₹114.60", "total_display": "₹751.30"}
+        ]
+      },
+      "insights": {
+        "9876500011": {
+          "available": true, "title": "Your bill went up",
+          "message": "Your Oct 2026 bill is ₹751.30, up from ₹649.00 in Sep 2026, mostly from extra data and calls.",
+          "change_display": "+₹102.30", "change_percent": 15.8,
+          "components": [
+            {"label": "Data", "sentence": "You used 31.6 GB of data, up from 24.1 GB, so data charges rose to ₹100.20", "share_percent": 49},
+            {"label": "Calls", "sentence": "Calls beyond your allowance cost ₹36.50", "share_percent": 36},
+            {"label": "Tax", "sentence": "Tax rose with the bill to ₹114.60", "share_percent": 15}
+          ]
+        }
+      },
+      "usage": {
+        "9876500011": {"2026-10": {"period_label": "Oct 2026", "data_display": "31.6 GB", "voice_minutes": 455, "sms_count": 52, "roaming": []}}
+      },
+      "lastPayment": null,
+      "prepaid": {
+        "9876500012": {"state": "GRACE", "expired_on_display": "9 Nov 2026", "queued": []}
+      },
+      "recharges": [
+        {"order_id": "RC-0012", "msisdn": "9876500012", "date_display": "12 Oct 2026, 7:05 pm", "plan_name": "Unlimited 1.5 GB/day",
+         "price_rupees": 249, "kind": "PREPAID_BASE", "status": "COMPLETED", "starts_display": "13 Oct 2026",
+         "ends_display": "9 Nov 2026", "paid_on_display": "12 Oct 2026, 7:05 pm", "days_ago": 29,
+         "message": "This plan ran from 13 Oct 2026 to 9 Nov 2026 and has ended."},
+        {"order_id": "RC-0009", "msisdn": "9876500012", "date_display": "14 Sep 2026, 6:30 pm", "plan_name": "Unlimited 1.5 GB/day",
+         "price_rupees": 249, "kind": "PREPAID_BASE", "status": "COMPLETED", "starts_display": "15 Sep 2026",
+         "ends_display": "12 Oct 2026", "paid_on_display": "14 Sep 2026, 6:30 pm", "days_ago": 57,
+         "message": "This plan ran from 15 Sep 2026 to 12 Oct 2026."},
+        {"order_id": "RC-0006", "msisdn": "9876500012", "date_display": "17 Aug 2026, 9:10 am", "plan_name": "Unlimited 1.5 GB/day",
+         "price_rupees": 249, "kind": "PREPAID_BASE", "status": "COMPLETED", "starts_display": "18 Aug 2026",
+         "ends_display": "14 Sep 2026", "paid_on_display": "17 Aug 2026, 9:10 am", "days_ago": 85,
+         "message": "This plan ran from 18 Aug 2026 to 14 Sep 2026."}
+      ]
+    },
+    {
+      "accountId": "ACC1003",
+      "numbers": [
+        {"msisdn": "9876500021", "type": "POSTPAID", "status": "ACTIVE", "circle": "DL"},
+        {"msisdn": "9876500022", "type": "PREPAID", "status": "ACTIVE", "circle": "DL"},
+        {"msisdn": "9876500023", "type": "PREPAID", "status": "ACTIVE", "circle": "DL"}
+      ],
+      "balance": {
+        "state": "OVERDUE", "overdue": true, "amount_due_display": "₹1,104.00", "due_date_display": "5 Nov 2026",
+        "days_left": 0, "days_overdue": 5, "unbilled_display": "₹160.00",
+        "bills": [
+          {"msisdn": "9876500021", "period_label": "Oct 2026", "total_display": "₹1,104.00", "status": "OVERDUE"}
+        ]
+      },
+      "uploadedBills": {},
+      "insights": {},
+      "usage": {
+        "9876500021": {"2026-10": {"period_label": "Oct 2026", "data_display": "12 GB", "voice_minutes": 230, "sms_count": 10, "roaming": []}}
+      },
+      "lastPayment": {
+        "found": true, "status": "FAILED", "amount_display": "₹1,104.00", "paid_on_display": "6 Nov 2026, 11:20 am",
+        "method": "CARD", "transaction_ref": "pay_N7xQ2", "failure_reason": "The bank declined the payment.",
+        "bills_covered": [{"msisdn": "9876500021", "period_label": "Oct 2026"}]
+      },
+      "prepaid": {
+        "9876500022": {"state": "GRACE", "expired_on_display": "6 Nov 2026", "queued": []},
+        "9876500023": {"state": "NO_PLAN", "queued": []}
+      },
+      "recharges": [
+        {"order_id": "RC-0015", "msisdn": "9876500023", "date_display": "9 Nov 2026, 9:45 pm", "plan_name": "Unlimited 2 GB/day",
+         "price_rupees": 299, "kind": "PREPAID_BASE", "status": "CREATED", "days_ago": 1,
+         "message": "The order was started but never paid."},
+        {"order_id": "RC-0013", "msisdn": "9876500022", "date_display": "8 Oct 2026, 10:00 am", "plan_name": "Unlimited 1.5 GB/day",
+         "price_rupees": 249, "kind": "PREPAID_BASE", "status": "COMPLETED", "starts_display": "9 Oct 2026",
+         "ends_display": "6 Nov 2026", "paid_on_display": "8 Oct 2026, 10:00 am", "days_ago": 33,
+         "message": "This plan ran from 9 Oct 2026 to 6 Nov 2026 and has ended."}
+      ]
+    },
+    {
+      "accountId": "ACC1004",
+      "numbers": [
+        {"msisdn": "9876500031", "type": "PREPAID", "status": "ACTIVE", "circle": "MB"},
+        {"msisdn": "9876500032", "type": "PREPAID", "status": "ACTIVE", "circle": "DL"}
+      ],
+      "balance": {
+        "state": "NO_BILLS", "overdue": false, "amount_due_display": "₹0.00", "days_left": 0, "days_overdue": 0,
+        "unbilled_display": "₹0.00", "bills": []
+      },
+      "uploadedBills": {},
+      "insights": {},
+      "usage": {},
+      "lastPayment": null,
+      "prepaid": {
+        "9876500031": {"state": "ACTIVE", "plan_name": "Unlimited 2 GB/day", "plan_price_display": "₹299.00",
+          "plan_expires": "2026-12-07", "days_left": 28, "data_left_today_display": "0 MB of 2 GB", "data_left_today_mb": 0,
+          "data_used_up": true, "speed_after_limit": "64 Kbps", "talktime_display": "₹12.40", "queued": []},
+        "9876500032": {"state": "EXPIRING", "plan_name": "Unlimited 1.5 GB/day", "plan_price_display": "₹249.00",
+          "plan_expires": "2026-11-12", "days_left": 3, "data_left_today_display": "1.1 GB of 1.5 GB", "data_left_today_mb": 1126,
+          "data_used_up": false, "speed_after_limit": "64 Kbps",
+          "queued": [{"plan_name": "Unlimited 2 GB/day", "starts_display": "13 Nov 2026", "ends_display": "10 Dec 2026"}]}
+      },
+      "recharges": [
+        {"order_id": "RC-0017", "msisdn": "9876500032", "date_display": "10 Nov 2026, 7:30 am", "plan_name": "Unlimited 2 GB/day",
+         "price_rupees": 299, "kind": "PREPAID_BASE", "status": "QUEUED", "starts_display": "13 Nov 2026",
+         "ends_display": "10 Dec 2026", "paid_on_display": "10 Nov 2026, 7:30 am", "days_ago": 0,
+         "message": "Paid and queued; it starts on 13 Nov 2026."},
+        {"order_id": "RC-0016", "msisdn": "9876500031", "date_display": "9 Nov 2026, 8:15 am", "plan_name": "Unlimited 2 GB/day",
+         "price_rupees": 299, "kind": "PREPAID_BASE", "status": "ACTIVE", "starts_display": "9 Nov 2026",
+         "ends_display": "7 Dec 2026", "paid_on_display": "9 Nov 2026, 8:15 am", "days_ago": 1,
+         "message": "Active until 7 Dec 2026."},
+        {"order_id": "RC-0010", "msisdn": "9876500032", "date_display": "14 Oct 2026, 6:00 pm", "plan_name": "Unlimited 1.5 GB/day",
+         "price_rupees": 249, "kind": "PREPAID_BASE", "status": "ACTIVE", "starts_display": "15 Oct 2026",
+         "ends_display": "12 Nov 2026", "paid_on_display": "14 Oct 2026, 6:00 pm", "days_ago": 27,
+         "message": "Active until 12 Nov 2026."}
+      ]
+    }
+  ],
+  "plans": [
+    {"plan_id": "P249", "name": "Unlimited 1.5 GB/day", "categories": ["UNLIMITED"], "popular": true, "price_rupees": 249,
+     "base_display": "₹211.02", "gst_display": "₹37.98", "validity_days": 28, "validity_label": "28 days", "data_label": "1.5 GB/day",
+     "voice_label": "Unlimited calls", "sms_label": "100 SMS/day", "speed_after_limit": "64 Kbps", "base_plan": true,
+     "terms": ["Daily data resets at midnight.", "Speed drops to 64 Kbps after the daily limit."]},
+    {"plan_id": "P299", "name": "Unlimited 2 GB/day", "categories": ["UNLIMITED"], "popular": true, "price_rupees": 299,
+     "base_display": "₹253.39", "gst_display": "₹45.61", "validity_days": 28, "validity_label": "28 days", "data_label": "2 GB/day",
+     "voice_label": "Unlimited calls", "sms_label": "100 SMS/day", "ott": "StreamPlus Mobile", "speed_after_limit": "64 Kbps",
+     "base_plan": true, "terms": ["Daily data resets at midnight.", "StreamPlus Mobile is activated within 24 hours."]},
+    {"plan_id": "P479", "name": "Unlimited 1.5 GB/day · 56 days", "categories": ["UNLIMITED"], "popular": true, "price_rupees": 479,
+     "base_display": "₹405.93", "gst_display": "₹73.07", "validity_days": 56, "validity_label": "56 days", "data_label": "1.5 GB/day",
+     "voice_label": "Unlimited calls", "sms_label": "100 SMS/day", "speed_after_limit": "64 Kbps", "base_plan": true,
+     "terms": ["Daily data resets at midnight."]},
+    {"plan_id": "P719", "name": "Unlimited 2 GB/day · 84 days", "categories": ["UNLIMITED"], "popular": false, "price_rupees": 719,
+     "base_display": "₹609.32", "gst_display": "₹109.68", "validity_days": 84, "validity_label": "84 days", "data_label": "2 GB/day",
+     "voice_label": "Unlimited calls", "sms_label": "100 SMS/day", "speed_after_limit": "64 Kbps", "base_plan": true,
+     "terms": ["Daily data resets at midnight."]},
+    {"plan_id": "A2999", "name": "Annual 2.5 GB/day", "categories": ["ANNUAL"], "popular": false, "price_rupees": 2999,
+     "base_display": "₹2,541.53", "gst_display": "₹457.47", "validity_days": 365, "validity_label": "365 days", "data_label": "2.5 GB/day",
+     "voice_label": "Unlimited calls", "sms_label": "100 SMS/day", "speed_after_limit": "64 Kbps", "base_plan": true,
+     "terms": ["Daily data resets at midnight."]},
+    {"plan_id": "D19", "name": "Data add-on 1 GB", "categories": ["DATA"], "popular": false, "price_rupees": 19,
+     "base_display": "₹16.10", "gst_display": "₹2.90", "validity_label": "Until your plan ends", "data_label": "1 GB",
+     "base_plan": false, "terms": ["Needs an active base plan."]},
+    {"plan_id": "D58", "name": "Data add-on 3 GB", "categories": ["DATA"], "popular": false, "price_rupees": 58,
+     "base_display": "₹49.15", "gst_display": "₹8.85", "validity_label": "Until your plan ends", "data_label": "3 GB",
+     "base_plan": false, "terms": ["Needs an active base plan."]},
+    {"plan_id": "T100", "name": "Talktime ₹81.75", "categories": ["TALKTIME"], "popular": false, "price_rupees": 100,
+     "base_display": "₹84.75", "gst_display": "₹15.25", "validity_label": "No expiry", "base_plan": false,
+     "terms": ["Talktime is used for calls outside your plan."]},
+    {"plan_id": "R649", "name": "Roaming UAE · 7 days", "categories": ["ROAMING"], "popular": false, "price_rupees": 649,
+     "base_display": "₹550.00", "gst_display": "₹99.00", "validity_days": 7, "validity_label": "7 days", "data_label": "2 GB",
+     "voice_label": "100 minutes", "base_plan": false, "terms": ["Validity starts at purchase, not when you land."]},
+    {"plan_id": "R1199", "name": "Roaming USA · 10 days", "categories": ["ROAMING"], "popular": false, "price_rupees": 1199,
+     "base_display": "₹1,016.10", "gst_display": "₹182.90", "validity_days": 10, "validity_label": "10 days", "data_label": "5 GB",
+     "voice_label": "200 minutes", "base_plan": false, "terms": ["Validity starts at purchase, not when you land."]}
+  ]
+}

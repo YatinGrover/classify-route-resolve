@@ -1,0 +1,18 @@
+{
+  "id": "cancel_order", "name": "Cancel an order", "version": 1, "needs": ["record"],
+  "fallback": {"type": "handoff", "target": "human"},
+  "steps": [
+    {"id": "ord", "type": "check", "tool": "get_order",
+     "when": [
+       {"if": {"field": "status", "op": "eq", "value": "CANCELLED"}, "goto": "already"},
+       {"if": {"field": "status", "op": "in", "value": ["SHIPPED", "DELIVERED"]}, "goto": "too_late"}
+     ]},
+    {"id": "can_cancel", "type": "action",
+     "text": "Your {{ord.item}} hasn't shipped yet, so it can still be cancelled. Any payment goes back to the original method.",
+     "button": {"label": "Cancel order", "screen": "order"}, "end": true},
+    {"id": "already", "type": "inform", "text": "This order is already cancelled. {{ord.cancel_reason}}", "end": true},
+    {"id": "too_late", "type": "inform",
+     "text": "Your {{ord.item}} has already shipped, so it can't be cancelled — once it arrives, you can return it instead."},
+    {"id": "done", "type": "resolve", "on_no": "fallback", "end": true}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "T6", "name": "Plan and balance", "version": 1, "needs": ["record"],
+  "fallback": {"type": "handoff", "target": "human"},
+  "steps": [
+    {"id": "st", "type": "check", "tool": "get_prepaid_status",
+     "when": [
+       {"if": {"field": "state", "op": "eq", "value": "NO_PLAN"}, "goto": "no_plan"},
+       {"if": {"field": "state", "op": "eq", "value": "GRACE"}, "goto": "grace"},
+       {"if": {"field": "state", "op": "eq", "value": "EXPIRING"}, "goto": "expiring"},
+       {"if": {"field": "queued_count", "op": "gt", "value": 0}, "goto": "active_queued"}
+     ]},
+    {"id": "active", "type": "inform",
+     "text": "You're on {{st.plan_name}} until {{st.plan_expires_display}} ({{st.days_left}} days left). Data today: {{st.data_left_today_display}}."},
+    {"id": "done", "type": "resolve", "on_no": "fallback", "end": true},
+    {"id": "active_queued", "type": "inform",
+     "text": "You're on {{st.plan_name}} until {{st.plan_expires_display}} ({{st.days_left}} days left). Data today: {{st.data_left_today_display}}. After it, {{st.next_queued_plan_name}} starts {{st.next_queued_starts_display}}.", "goto": "done"},
+    {"id": "expiring", "type": "action",
+     "text": "{{st.plan_name}} expires on {{st.plan_expires_display}} — {{st.days_left}} day(s) left. Data today: {{st.data_left_today_display}}. Recharge now and the next plan starts right after it.",
+     "button": {"label": "Recharge", "screen": "recharge"}, "end": true},
+    {"id": "grace", "type": "action",
+     "text": "Your plan expired on {{st.expired_on_display}}: incoming calls only until you recharge.",
+     "button": {"label": "Recharge", "screen": "recharge"}, "end": true},
+    {"id": "no_plan", "type": "action",
+     "text": "This number has no plan yet. Pick its first plan to get started.",
+     "button": {"label": "See plans", "screen": "recharge"}, "end": true}
+  ]
+}

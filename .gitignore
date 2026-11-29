@@ -1,0 +1,15 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Secrets: API keys never reach git (secrets.properties at the repo root or in a module)
+secrets.properties
+secrets*.properties
+application-local.properties
+.env
+.env.*
+*.pem
+*.key
+*.p12

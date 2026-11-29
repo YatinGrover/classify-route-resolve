@@ -1,0 +1,28 @@
+{
+  "id": "return_item", "name": "Return an item", "version": 1, "needs": ["record"],
+  "fallback": {"type": "handoff", "target": "human"},
+  "steps": [
+    {"id": "ord", "type": "check", "tool": "get_order",
+     "when": [
+       {"if": {"field": "status", "op": "eq", "value": "CANCELLED"}, "goto": "cancelled"},
+       {"if": {"field": "status", "op": "in", "value": ["PLACED", "PACKED", "SHIPPED"]}, "goto": "not_delivered"}
+     ]},
+    {"id": "ret", "type": "check", "tool": "get_return_eligibility",
+     "when": [{"if": {"field": "eligible", "op": "eq", "value": false}, "goto": "not_eligible"}]},
+    {"id": "reason", "type": "ask", "text": "What's the reason for the return?", "save_as": "reason",
+     "options": [{"id": "damaged", "label": "It arrived damaged", "goto": "damaged"},
+                 {"id": "wrong", "label": "Wrong item or size"},
+                 {"id": "changed_mind", "label": "I changed my mind"}]},
+    {"id": "start", "type": "action",
+     "text": "You can return the {{ord.item}} until {{ret.return_by_display}}. The refund goes to {{ret.refund_method}} once we receive it.",
+     "button": {"label": "Start a return", "screen": "returns"}},
+    {"id": "done", "type": "resolve", "on_no": "fallback", "end": true},
+    {"id": "damaged", "type": "action",
+     "text": "Sorry it arrived damaged. Damaged items get a free pickup, and you choose a replacement or a refund to {{ret.refund_method}}.",
+     "button": {"label": "Start a return", "screen": "returns"}, "goto": "done"},
+    {"id": "not_delivered", "type": "inform",
+     "text": "You can return the {{ord.item}} once it's delivered — it's still on its way. If you no longer want it, you can ask to cancel it.", "end": true},
+    {"id": "cancelled", "type": "inform", "text": "This order was cancelled, so there is nothing to return.", "end": true},
+    {"id": "not_eligible", "type": "inform", "text": "This order can't be returned: {{ret.reason}}", "goto": "done"}
+  ]
+}

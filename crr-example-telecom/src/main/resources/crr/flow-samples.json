@@ -1,0 +1,48 @@
+[
+  {
+    "id": "prepaid-plan-help",
+    "title": "Prepaid plan help",
+    "summary": "Answers \"Plan & balance\" for prepaid numbers: expired, new SIM, ending soon, data used up — each with the right button; otherwise the plan details.",
+    "content": {
+      "name": "Prepaid plan help",
+      "description": "Sample: plan and balance questions from prepaid customers",
+      "issues": ["plan.balance_validity"],
+      "records": "PREPAID",
+      "checks": [
+        {"check": "plan_expired", "then": {
+          "message": "Your plan ended on {Plan expired on}, so only incoming calls work right now. Recharge and you're back online straight away.",
+          "button": "RECHARGE", "after": "DONE"}},
+        {"check": "never_recharged", "then": {
+          "message": "This number doesn't have a plan yet. Pick its first plan — first-time recharges get a special offer.",
+          "button": "RECHARGE", "after": "DONE"}},
+        {"check": "plan_expiring", "days": 3, "then": {
+          "message": "{Plan name} ends on {Plan end date} — only {Days left} day(s) left. Recharge now and the next plan starts right after it.",
+          "button": "RECHARGE", "after": "DONE"}},
+        {"check": "data_used_up", "then": {
+          "message": "You've used today's data, so speed is {Speed after daily limit} until midnight. A data add-on gets you full speed right now.",
+          "button": "DATA_ADDONS", "after": "DONE"}}
+      ],
+      "otherwise": {"message": "You're on {Plan name} until {Plan end date}. Data left today: {Data left today}.", "after": "ASK_IF_HELPED"}
+    }
+  },
+  {
+    "id": "my-numbers",
+    "title": "My numbers",
+    "summary": "Answers \"What is my postpaid number?\" (the My numbers issue, which today goes to the AI): the account's numbers, instantly, with no AI call.",
+    "content": {
+      "name": "My numbers",
+      "description": "Sample: which numbers are on the customer's account",
+      "issues": ["account.numbers"],
+      "records": "ALL",
+      "checks": [
+        {"check": "no_postpaid", "then": {
+          "message": "There's no postpaid number on this account. Your prepaid number: {Prepaid numbers}.",
+          "button": "RECHARGE", "after": "ASK_IF_HELPED"}},
+        {"check": "no_prepaid", "then": {
+          "message": "Your postpaid number: {Postpaid numbers}. There's no prepaid number on this account.",
+          "button": "MY_BILLS", "after": "ASK_IF_HELPED"}}
+      ],
+      "otherwise": {"message": "Numbers on your account. Postpaid: {Postpaid numbers}. Prepaid: {Prepaid numbers}.", "after": "ASK_IF_HELPED"}
+    }
+  }
+]

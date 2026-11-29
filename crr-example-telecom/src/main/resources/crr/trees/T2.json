@@ -1,0 +1,30 @@
+{
+  "id": "T2", "name": "Activate roaming", "version": 1, "needs": ["record"],
+  "fallback": {"type": "handoff", "target": "human"},
+  "steps": [
+    {"id": "dues", "type": "check", "tool": "get_balance",
+     "only_if": {"field": "record.type", "op": "eq", "value": "POSTPAID"},
+     "when": [{"if": {"field": "overdue", "op": "eq", "value": true}, "goto": "pay_first"}]},
+    {"id": "base_plan", "type": "check", "tool": "get_prepaid_status",
+     "only_if": {"field": "record.type", "op": "eq", "value": "PREPAID"},
+     "when": [{"if": {"field": "state", "op": "in", "value": ["GRACE", "NO_PLAN"]}, "goto": "recharge_first"}]},
+    {"id": "pack", "type": "check", "tool": "get_roaming_status",
+     "when": [{"if": {"field": "pack_active", "op": "eq", "value": true}, "goto": "already_on"}]},
+    {"id": "destination", "type": "ask", "text": "Where are you travelling?", "save_as": "country",
+     "options": [{"id": "uae", "label": "UAE"}, {"id": "usa", "label": "USA"}, {"id": "other", "label": "Somewhere else"}]},
+    {"id": "packs", "type": "action",
+     "text": "Here are international roaming packs that cover {{country.label}}. A pack's validity starts at purchase, not when you land.",
+     "button": {"label": "View roaming packs", "screen": "catalogue", "params": {"category": "ROAMING"}}},
+    {"id": "phone_steps", "type": "inform",
+     "text": "Once you're abroad, also switch on Data roaming under Mobile network settings on your phone."},
+    {"id": "done", "type": "resolve", "on_no": "fallback", "end": true},
+    {"id": "pay_first", "type": "action",
+     "text": "Roaming needs your dues cleared first: {{dues.amount_due_display}} is outstanding.",
+     "button": {"label": "Pay now", "screen": "pay"}, "end": true},
+    {"id": "recharge_first", "type": "action",
+     "text": "You need an active plan on this number before adding a roaming pack.",
+     "button": {"label": "Recharge", "screen": "recharge"}, "end": true},
+    {"id": "already_on", "type": "inform",
+     "text": "A roaming pack is already active until {{pack.valid_until_display}}.", "goto": "phone_steps"}
+  ]
+}
